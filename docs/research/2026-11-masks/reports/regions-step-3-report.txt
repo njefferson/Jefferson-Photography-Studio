@@ -1,0 +1,15 @@
+DONE
+The step serves goal 1 and the owner's asks, and nothing seen moved either answer.
+
+Photographs: all eight are infrared raws, none a stacked macro; the backdrop of each panel is the infrared frame as the editor opens it, and each picture's title says so.
+
+Plants (regions-compose.mjs, every run): layout two columns 1566 by 1130, within 1600 true; broken three columns 2344 by 1130, within 1600 false (made to fail as made). Square side 63, area over the panel 0.0101, on 2800 by 1864 the side is 228.5. Outline pixels: all 255 gives 0, all 0 gives 0, the 3 by 3 block gives 20. regions-index.mjs plant: 5 frame-subjects in the planted parts, 1 missing. Runner plant exit code 7 each run.
+Red check, repaired once: in the first run (label compose1) the stated known figures 1132 and 2352 differed from the printed 1130 and 2344; the figures were my arithmetic (40 + 2 x 545 = 1130; 3 x 768 + 4 x 10 = 2344), the instrument was right. I corrected the stated figures in the script's text only (no assertion loosened) and ran again (label compose2); all plants as known.
+
+Run: compose2 over the eight frames, exit 0 for each child, 22 frame-subjects composed (NIR_3461 3, NIR_3466 3, NIR_1827 2, NIR_1651 2, NIR_3742 4, NIR_3705 3, NIR_3710 3, NIR_1873 2). Index: 22 frame-subjects, 0 files named that do not stand. Every picture is 1566 by 1130. No NO MASK panel: C was made on every frame-subject. Shares printed on the panels equal step 2's report (for example NIR_3742 Sky 10.64 / 14.69 / 10.99).
+Opened with the Read tool: whole-NIR_3461-sky.png (lattice: all four panels drawn and titled, square and samples marked), whole-NIR_3742-built-things.png, whole-NIR_1873-foliage.png.
+
+Files written (all under S): S/scratch/regions-compose.mjs, S/scratch/regions-index.mjs, S/scratch/step452-job.json (rewritten each run), S/regions/pictures/whole-<frame>-<slug>.png (22), index-<frame>.json (8), index.json, index.txt, S/progress/step-452-compose1-*, compose2-*, index1-*, S/progress/step-3-report.txt. Nothing in R.
+
+Found: the picture's first header line is cut at 120 characters ("... ITS EDGE AT A H"); the page's own wording stays whole in panel titles and the second header line; cosmetic, not fixed.
+Found: step 2's report and the pictures agree; C on NIR_1873 Foliage takes 76.03 percent (water and the dark left edge included, per the picture), recorded for the judges, not judged here.

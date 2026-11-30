@@ -1,0 +1,27 @@
+DONE
+The step serves goal 1 and the owner's asks, and nothing seen moved either answer.
+
+Item 1: tree clean on branch claude/sleepy-hamilton-otsqp3, head bc21b73.
+Item 2: npm ci in the app, 33 packages added.
+Item 3: onnxruntime-node 1.31.1 installed in S/rt435, 17 packages.
+Item 4: the eight photographs fetched through owner-images.mjs (all eight paths printed).
+Item 5: copied to S/scratch: step423-entry.ts, step423-2-build.mjs, step423-render.mjs, step423-2-runner.mjs, step452-entry.ts, step452-build.mjs, step452-runner.mjs, points-decode-inputs.mjs, regions-io.mjs; to S/research/whole: png.mjs, draw.mjs, edt.mjs, samples.json. Roots replaced by S; regions-io.mjs edited as the page gives (R, rt435, models435). Grep for /tmp/claude-0/: the four lines found read S and nothing more (points-decode-inputs.mjs 10, regions-io.mjs 6, step452-build.mjs 5, step452-runner.mjs 6). Grep for masks-decode over S: none.
+  Note: samples.json was written with one sample to a line (same content, tighter layout than F/notes/samples.json).
+Item 6: build1 bundled; render99 and render7 rendered all eight frames. Every plant line reads: planted: 137 137 137. Every frame decoded and written at 2800 by 1864 (NIR_1651 rotate 3, the others rotate 0; all isRaw true, camera matrix yes, lens none). Develop seconds 16.2 to 17.5 a frame.
+Item 7: step452 bundle built (label bundle1). inputs1 for the eight frames: plant lines 1, 0 and true on each; guide 1024 by 682 (698,368 pixels) on each; contract check 0 of 698,368 differing (holds) on each of NIR_3461, NIR_3466, NIR_1827, NIR_1651, NIR_3742, NIR_3705, NIR_3710, NIR_1873. 16 pictures written to S/inputs2.
+Item 8: regions-join.mjs run (labels join1, join2; join1's sizes were masked by the runner's own hex mask, so the script was changed to print sizes with commas and run again, once). Joined encoder 28,157,093 (parts 14,080,000 and 14,077,093); one-mask decoder 16,501,323. Both as known.
+Item 9: curl multi decoder: 200 and 16,496,559 bytes (huggingface.co, redirect followed).
+Item 10: curl export_onnx_model.py: 200 6238; onnx.py: 200 5812. Both read whole. The card's name export_models.py was not asked again; its 404 on 30 November is from the page.
+Item 11: S/regions/notes/regions-export-reading.md written. Findings:
+  - single-mask output index k is 0: select_masks (onnx.py lines 92-105) adds 1000 x (num_points - 2.5) to index 0 only (lines 97-100).
+  - the one-mask export picks index 0 when 3 or more points are given (padding point counted) and the best of indices 1 to 3 when 1 or 2 are given (line 133 passes point_coords.shape[1]).
+  - labels: minus 1 is the not-a-point embedding; 0 to 3 each select point_embeddings[i] (onnx.py lines 51-67); the pages do not say what each means as a click, nor give num_point_embeddings or num_mask_tokens.
+  - the single-flag help is at export_onnx_model.py lines 41-49; without the flag all outputs are returned, as in the multi file.
+  - the card's export_models.py answered 404; the real script is scripts/export_onnx_model.py.
+Item 12: regions-io run (label io1): multi and single decoders both take image_embeddings, point_coords, point_labels, mask_input, has_mask_input, orig_im_size. Multi outputs masks 1x4x682x1024, iou_predictions 1x4, low_res_masks 1x4x256x256. Single outputs masks 1x1x682x1024, iou_predictions 1x1, low_res_masks 1x1x256x256. Its size line was masked by the runner (the size is not readable in its output); the file's size is taken from item 9's curl, 16,496,559.
+
+Files written: everything under S (scratch scripts, research/whole helpers, frames, inputs2, models435/mobilesam, regions/pages, regions/notes/regions-export-reading.md, progress). In R: node_modules only (npm ci). Nothing tracked.
+Multi decoder and both export pages were had; step 2 may make C.
+
+Found: step452-runner.mjs masks every run of seven or more hex-set characters in a child's output, so a size line such as 16,496,559 written without commas, or a MADE TO FAIL figure written without commas, prints as masked; regions-io.mjs's own size line (the plan's item 12 observation) cannot be read through the runner. Scripts should print sizes with commas.
+Found: the reading's one gap is that the decoder source naming index 0 as the single-mask path is on neither fetched page; index 0 is read from select_masks and step 2's comparisons are what confirm it.

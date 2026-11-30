@@ -81,8 +81,14 @@ No connected region wrongly taken, and none wrongly left, larger than one hundre
    - How these models are prompted for several things, and how a correcting click is given: notes/notes-prompting.md. The sources give many things as many separate prompts over one stored image embedding (the training, the batched notebook, the automatic point grid and the second paper's multi-object mode all work that way), and no page describes or measures foreground points on separate things inside one prompt. The shipped one-mask decoder's inputs are read against the published predictor; four things no page states are listed in the note (where the minus-one label is defined, how the file takes a box, whether it returns the 256 by 256 logits, which weights it holds).
    - What is put on top of such a model for crisp edges: notes/notes-edges.md. Of the five read, four are models needing weights and a runtime and one is a filter needing neither. Each model takes the coarse mask and the picture, or the model's own features, and reports boundary quality by its own named measure, with no hardware or licence stated for the weights. The filter the app already runs is linear in pixels, and its paper names halos and the regularisation's effect as its limits.
    - How a click is carried to a second photograph by matched features: notes/notes-carry.md. The methods match patch features of a frozen model between the first and the second picture and turn the match into points, a box or a mask prompt for the segmentation model. Two papers print different figures for the same method on the same sets, and both are recorded. No page reports a stuff region (sky, water, foliage) carried between photographs, infrared, a worst-case region as a share of the frame, an edge error in pixels, or any tablet timing.
-3. Regions: one thing for each click, joined by name. Untested on a frame. On 11 November each sample prompted apart, with every other name's centres as outside points, scored 0.8786 on the planted pictures against the joint prompt's 0.9746, and its frame masks were never opened. With the ground of 12 November made again, only the decoder runs for this.
-   - State on 30 November 2026: the plan is written in notes/regions-plan.md beside this page. It was approved on 16 November 2026 as first written. Its step 1 ran that day and ended in an eject before any frame was rendered or any mask made, so no mask of this item exists.
+3. Done: regions, one thing for each click, joined by name, on 30 November 2026.
+   - What was measured: on the eight infrared photographs and 22 frame-subjects, from the photograph's own decode (the colour picture, 1,024 by 682, one encode for each photograph), the first sample set only, no edge stage. Three masks for each frame-subject from that one embedding: A, the joint prompt of 12 November made again; B, one prompt for each sample with every other name's centres outside (the one-mask decoder), joined by name; C, one prompt for each sample alone (the multi-mask decoder, the best-scored of the three outputs that are not output 0), joined by name. How to run it again is notes/regions-how-to-run.md.
+   - The ground and C: the export script's wrapper adds a weight to output 0 only (notes/regions-export-reading.md), so output 0 is the single-mask output. On NIR_3742 the one-mask file's mask equalled multi output 1 on one click (0 of 698,368 pixels differing) and multi output 0 on a click with the other names outside (0 differing), so C was made. A's shares at a half read as held on all seven figures of the record.
+   - The counts, judge one then judge two, region clause met, not met, Uncertain, over the 22: A 17, 4, 1 and 17, 3, 2; B 10, 10, 2 and 9, 13, 0; C 17, 3, 2 and 19, 3, 0. Words against A, better, same, worse, broken: B 0, 11, 9, 2 and 0, 9, 10, 3; C 1, 20, 1, 0 and 3, 17, 2, 0. The two judges gave the same word on 57 of 66 marks and 38 of 44 words (notes/regions-judgement-one.md and notes/regions-judgement-two.md).
+   - What it shows: B, a prompt for each sample with the other names outside, did not take regions more rightly than the joint prompt; it was worse or broken on 11 and 13 of 22 and was marked met where A is not on none. C matched A on most (same on 20 and 17 of 22) and moved a few: better on NIR_3742 Foliage by both judges, worse on NIR_1827 Foliage by both, and it takes the rock ledge of NIR_3710 Foliage and the rocky bank of NIR_1873 Foliage. C was marked met where A is not on NIR_3742 Foliage by judge one and NIR_3742 Built things by judge two, and on no frame-subject by both. No entry meets the region clause on more than 17 to 19 of 22. It chooses no method, and record 111 stays open.
+   - What it does not show: the edge clause, any sample set but the first, planted pictures for C, the device. The findings are queue keys Q-JPS-400 onward.
+   - The item's earlier state, kept as history: Regions: one thing for each click, joined by name. Untested on a frame. On 11 November each sample prompted apart, with every other name's centres as outside points, scored 0.8786 on the planted pictures against the joint prompt's 0.9746, and its frame masks were never opened. With the ground of 12 November made again, only the decoder runs for this.
+   - State on 30 November 2026, before the run: the plan is written in notes/regions-plan.md beside this page. It was approved on 16 November 2026 as first written. Its step 1 ran that day and ended in an eject before any frame was rendered or any mask made, so no mask of this item exists.
    - What step 1 met: the multi-mask decoder (sam_mask_decoder_multi.onnx, 16,496,559 bytes, from the copy kept by Acly, the host answered 200) takes the same six inputs as the one-mask file (image_embeddings, point_coords, point_labels, mask_input, has_mask_input, orig_im_size) and returns masks 1x4x682x1024, iou_predictions 1x4 and low_res_masks 1x4x256x256: four masks, not three, where the one-mask file returns 1x1 of each. On a planted all-zero embedding with one point and a padding point the four scores read 0.310, 0.306, 0.603, 0.653. The copy's card says the multi decoder returns 4 masks and that the decoders were exported with export_models.py from the MobileSAM repository; its front matter says license: mit.
    - Two changes to entry C were written after the eject and neither is approved. The first compares each of the four outputs with the one-mask file's output on one prompt. The second replaces that: it reads the export script whole first and then checks the reading on a real frame with two prompts, and makes C only where the reading and both comparisons agree. The second is in notes/regions-plan.md; the first is not in any file kept here.
    - Entries A and B and the ground do not depend on entry C, so the stop of the whole run was wider than it needed to be.
@@ -101,7 +107,7 @@ Set aside: a second round of placed samples on the same four frames. It would be
 - The line that starts it:
 
 ```
-Read docs/research/2026-11-masks/HANDOFF.md on the staging branch and take up item 3 under What comes next, from notes/regions-plan.md beside it.
+Read docs/research/2026-11-masks/HANDOFF.md on the staging branch and take up item 4 under What comes next.
 ```
 
 ## What the pieces of 12 November cost
@@ -118,6 +124,12 @@ Each ran on the cheapest tier the worker and checker roles name. Tokens are as t
 Each ran on the cheapest tier the worker and checker roles name. Tokens are as the harness reported them for the agents.
 - The tablet's measure: five worker sends and one checker, plus one landing send, about one hour from approval to the push, about 860 thousand tokens. One surprise: the build emitted a duplicate copy of the runtime's WebAssembly binary into the asset folder and the install list; it was fixed before the commit by resolving the runtime under the package's own condition (queue key Q-JPS-387).
 - The reading before more mask work: four worker sends and one checker on the cheapest tier, plus one landing send, about forty-five minutes, about 770 thousand tokens in the three note-writing sends (about 200 thousand for the prompting note, about 360 thousand over two sends for the edges note and about 210 thousand for the carrying note; the handoff, queue-key and checker sends are not in that sum).
+
+## What the piece of 30 November cost
+
+Each ran on the cheapest tier the worker and checker roles name, sent by the hub's run script with the top tier sending no step.
+- The regions measurement: eight sends, seven workers and one checker, with the landing among them. The runner lines of the container printed their California times from 11:30 (the decode bundle's run, label bundle1) to 11:37 (the picture index, label index1) on 30 November 2026 for the ground, the masks and the pictures, and 11:44 for the count of the two judgement files; the judges' two sends and the commit's send are between and after those lines and carry no runner line.
+- One red check in a worker's own script (the stated figures of a layout plant, 1132 and 2352, were the worker's arithmetic and the instrument's 1130 and 2344 were right), repaired once by correcting the stated figures in the script's text, with no assertion loosened.
 
 ## What is not in this folder, and how to get it again
 - The models. SlimSAM's ONNX files from Xenova/slimsam-77-uniform on Hugging Face, in its folder named onnx. MobileSAM's ONNX encoder and single-mask decoder from the copy kept by Acly. DINOv2 small from Xenova/dinov2-small, the file onnx/model_q4f16.onnx, 12,917,198 bytes, which runs at 224 by 224 only. They ran in node through onnxruntime-node 1.31.1, installed with no install script. The model files come from the host us.aws.cdn.hf.co, which the session's network must allow. reports/ holds the addresses and the handling.
@@ -168,6 +180,10 @@ HANDOFF.md is this page.
 - `notes/notes-features.md`: Reading on matched features for carrying a mask to another photograph.
 - `notes/notes-prompting.md`: Reading on how a point-prompted model takes several things and a correcting click, and what the shipped decoder file is given; it chooses no method.
 - `notes/regions-plan.md`: The plan for item 3 as approved on 16 November 2026, with the state it stopped in and the second change to entry C, not approved.
+- `notes/regions-export-reading.md`: Reading of the MobileSAM export script and its model wrapper: which output of the multi-mask decoder is the single-mask output, how the one-mask export picks its mask by the number of points, and what the point labels are.
+- `notes/regions-how-to-run.md`: How to run the regions measurement again: the ground, the three entries' masks, the pictures, the index, the judges and the count.
+- `notes/regions-judgement-one.md`: Judgement of the 22 frame-subjects' three masks (A, B, C) on the region clause, with a word for B and for C against A, by a judge that built none of it.
+- `notes/regions-judgement-two.md`: Judgement of the same 22 frame-subjects by a second judge in the same way.
 - `notes/points-decode-how-to-run.md`: How to run the click-prompted models on the photograph's own decode again.
 - `notes/points-decode-judgement-first.md`: Judgement of NIR_3461, NIR_3466, NIR_1827 and NIR_1651 (10 frame-subjects), the recipe and four model masks fed the decode, from opened pictures by a judge that built none of it.
 - `notes/points-decode-judgement-second.md`: Judgement of NIR_3742, NIR_3705, NIR_3710 and NIR_1873 (12 frame-subjects), by a second judge in the same way.
@@ -192,6 +208,11 @@ HANDOFF.md is this page.
 - `reports/points-decode-step-3-first-report.txt`: Report of the first judge of step 3.
 - `reports/points-decode-step-3-second-report.txt`: Report of the second judge of step 3.
 - `reports/points-decode-step-4-report.txt`: Report of step 4: the record and the commit.
+- `reports/regions-step-1-report.txt`: Report of step 1 of the regions measurement: the ground made again and the export reading.
+- `reports/regions-step-2-report.txt`: Report of step 2: the two comparisons that decided entry C, A's shares against the held figures, and the 66 masks' shares.
+- `reports/regions-step-3-report.txt`: Report of step 3: the 22 pictures of four panels and the index.
+- `reports/regions-step-4-report.txt`: Report of step 4: the first judge.
+- `reports/regions-step-5-report.txt`: Report of step 5: the second judge.
 - `reports/step-423-2-report.txt`: Report of step 423, send 2.
 - `reports/step-423-report.txt`: Report of step 423.
 - `reports/step-424-2-report.txt`: Report of step 424, send 2.
@@ -261,6 +282,11 @@ HANDOFF.md is this page.
 - `scripts/points-decode-inputs.mjs`: Writes the colour and the grey picture of one frame from `placeDecode` on the guide-sized grid.
 - `scripts/points-decode-models.mjs`: Runs MobileSAM or SlimSAM on the colour and grey pictures of one frame, one joint prompt for each subject.
 - `scripts/regions-io.mjs`: Prints the inputs and outputs of the multi-mask and the one-mask decoder and runs the multi-mask one once on a planted embedding; it carries the old session's scratch paths.
+- `scripts/regions-compose.mjs`: Picture of one frame's subjects of four panels each: the frame with its samples, then entries A, B and C.
+- `scripts/regions-count.mjs`: Counts the two judgement files' MARK and WORD lines, the judges' agreement and the frame-subjects where B or C is met where A is not.
+- `scripts/regions-index.mjs`: Merges the per-frame index parts of the regions pictures and counts the frame-subjects.
+- `scripts/regions-join.mjs`: Joins the two parts of MobileSAM's encoder and copies the one-mask decoder in, printing their sizes.
+- `scripts/regions-models.mjs`: Runs MobileSAM on one frame's colour decode picture and makes entries A, B and C from one embedding, with the two comparisons that decide C.
 - `scripts/refine-lib.mjs`: Helpers of refine.mjs.
 - `scripts/refine.mjs`: Brings a coarse map to a picture's edges by one stage.
 - `scripts/score.mjs`: Scores one mask against one planted truth over every pixel.

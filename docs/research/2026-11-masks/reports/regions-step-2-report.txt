@@ -1,0 +1,34 @@
+DONE
+The step serves goal 1 and the owner's asks, and nothing seen moved either answer.
+
+Photographs: all eight are infrared raws, none a stacked macro; MobileSAM is untested on them until measured, and the figures below are what it returned on infrared.
+
+Plants (regions-models.mjs, every run): join 150 200 (broken min variant 10 20 fails as made); prompt 4 points labels 1 0 0 -1 (broken no-padding variant 3 points fails as made); pick 2 (broken no-exclusion variant 0 fails as made). Runner plant exit code 7 each run.
+Scripts: S/scratch/regions-models.mjs (written whole with the Write tool; scratchpad found from its own place, no old root; Grep for masks-decode would find nothing). Run as children of step452-runner.mjs, labels m1 to m5, at most two children each.
+
+Compare on NIR_3742 colour picture, 1,024 by 682 (698,368 pixels), equal below 699 differing. First sample Sky at 0.23 0.05; prompt two's outside names Water, Built things, Foliage.
+- Reading: k = 0 is the single-mask output (export reading note).
+- Prompt one (2 points): one-mask score 0.9989; multi scores 0.9675 0.9989 0.9950 0.9568; one-mask against multi 0: 569 differing; 1: 0; 2: 517; 3: 4,888. Best-scored non-0 output is 1: 0 differing, equal.
+- Prompt two (5 points): one-mask score 0.9845; multi scores 0.9845 0.9949 0.9885 0.9416; one-mask against multi 0: 0 differing; 1: 2,751; 2: 1,112; 3: 286,609. Multi 0 equal.
+- Agreement as defined: all three hold (k named as 0; prompt two equals multi 0; prompt one equals multi 1, the best of the non-0). C is made. Note the one-mask file with 2 points picks the best of 1 to 3, as the reading says, and with 5 points picks 0.
+- The multi file's index 0 differs from the one-mask file's pick on prompt one by 569 pixels, below 699 but not zero.
+
+A's held shares (at a half): NIR_3461 Sky 57.53, Foliage 22.32, Built things 13.57; NIR_3742 Sky 10.64, Water 22.93, Built things 7.55, Foliage 39.90. All seven read exactly as held, within 0.05.
+
+Shares at a half, A / B / C, percent (both = two names both take; none = no name takes, for A / B / C):
+NIR_3742 (22 samples): Sky 10.64 / 14.69 / 10.99; Water 22.93 / 34.39 / 27.03; Built things 7.55 / 8.02 / 4.33; Foliage 39.90 / 44.81 / 44.64. both 0.39 / 16.23 / 0.01; none 19.37 / 17.03 / 13.01.
+NIR_3461 (12): Sky 57.53 / 58.58 / 58.85; Foliage 22.32 / 21.34 / 22.68; Built things 13.57 / 9.89 / 11.57. both 0.40 / 0.19 / 0.00; none 6.97 / 10.38 / 6.90.
+NIR_3466 (13): Sky 58.60 / 59.25 / 59.28; Built things 9.21 / 20.73 / 9.45; Foliage 17.36 / 12.88 / 17.97. both 0.00 / 11.61 / 0.00; none 14.84 / 18.77 / 13.30.
+NIR_1651 (10): Foliage 46.62 / 46.94 / 47.06; Sky 49.91 / 50.80 / 50.28. both 0.00 / 0.00 / 0.00; none 3.47 / 2.26 / 2.67.
+NIR_1827 (10): Sky 77.88 / 78.19 / 78.64; Foliage 17.16 / 6.55 / 6.64. both 0.05 / 0.00 / 0.00; none 5.01 / 15.26 / 14.72.
+NIR_3705 (12): Sky 48.88 / 49.18 / 49.27; Foliage 38.22 / 38.49 / 39.64; Built things 7.78 / 5.08 / 8.67. both 0.00 / 0.01 / 0.00; none 5.12 / 7.26 / 2.43.
+NIR_3710 (14, first of 2 sets): Sky 47.52 / 47.80 / 47.86; Foliage 27.61 / 26.42 / 47.23; Built things 3.33 / 3.13 / 3.51. both 0.00 / 0.41 / 0.00; none 21.54 / 23.07 / 1.40.
+NIR_1873 (9): Foliage 46.08 / 43.09 / 76.03; Water 14.16 / 14.44 / 14.69. both 0.00 / 0.00 / 0.16; none 39.76 / 42.47 / 9.44.
+
+C's picked outputs for each sample are in the child outputs S/progress/step-452-m1..m5 files (one line per name).
+
+Files written: S/scratch/regions-models.mjs; S/scratch/step452-job.json (rewritten each run); S/regions/masks: 22 A, 22 B and 22 C masks (66 PNG, each 2,800 by 1,864, one byte a pixel, named A-/B-/C-<frame>-<slug>.png) and index-<frame>.json for each of the eight frames; S/progress/step-452-m1-* to m5-* run outputs. Nothing in R.
+
+Found: step452-runner.mjs masks any run of seven or more hex-set characters in child output, so a size or count printed without commas, and the scratchpad path, read as masked in the child files; scripts here print numbers with commas (carried from step 1).
+Found: samples.json for NIR_3710 holds two sample sets; only the first was used, as the page says.
+Found: the multi file's index 0 and the one-mask file's index 0 are not the same mask on one-click prompts only in the sense that the one-mask file picks 1 to 3 there; on prompt one multi 0 differed from the one-mask pick by 569 pixels (under the 699 line), and multi 2 by 517; so the two decoders also differ from one another by a few hundred pixels at the output size, which the step's equality line absorbs.

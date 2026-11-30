@@ -1,0 +1,6 @@
+DONE
+The step still serves the plan's goal 1 and the owner's asks, and what it saw moved neither answer.
+Judge two wrote S/regions/judgement/regions-judgement-two.md. All 22 pictures under S/regions/pictures were opened before any report or other judgement file; step 4's file and report were never opened.
+66 MARK lines and 44 WORD lines written.
+Counts: A met 17, not met 3, Uncertain 2; B met 9, not met 13; C met 19, not met 3. Words against A: B better 0, same 9, worse 10, broken 3; C better 3, same 17, worse 2, broken 0.
+Found: none.

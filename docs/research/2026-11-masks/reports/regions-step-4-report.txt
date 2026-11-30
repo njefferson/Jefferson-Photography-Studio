@@ -1,0 +1,5 @@
+DONE
+The step still serves the goal and the goal the asks; nothing seen moved either answer.
+Written: S/regions/judgement/regions-judgement-one.md (S is the session's scratchpad folder)
+All 22 pictures were opened with the Read tool before any report, builder note or other judgement file was read (none was read at all). 66 MARK lines and 44 WORD lines, with count lines: A met 17, not met 4, Uncertain 1; B met 10, not met 10, Uncertain 2; C met 17, not met 3, Uncertain 2; WORD B same 11, worse 9, broken 2; WORD C better 1, same 20, worse 1.
+Photographs: all eight infrared raws; read as infrared shows them.
