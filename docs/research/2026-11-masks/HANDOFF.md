@@ -1,6 +1,6 @@
 # Handoff, 12 November 2026: the mask made from samples
 
-Read this first. It says where the work stands, what was learned, and what comes next. The notes, reports and scripts beside it are the evidence. Brought up to date on 13 November 2026, after four pieces of measurement on 12 November. The sections from What the four pieces of 12 November showed to What the pieces of 12 November cost were written then. The entries under What was measured are as each piece wrote them.
+Read this first. It says where the work stands, what was learned, and what comes next. The notes, reports and scripts beside it are the evidence. Brought up to date on 13 November 2026 and again on 30 November 2026, after four pieces of measurement on 12 November. The sections from What the four pieces of 12 November showed to What the pieces of 12 November cost were written then. The entries under What was measured are as each piece wrote them.
 
 ## Where the app stands
 - Staging is at 2.79.1, the commit whose subject opens "Fixed: on the test page a mask from your samples is made from the photograph itself". Main is at 2.71. The builds 2.72.1 to 2.79.1 wait on a device pass and the go for promotion.
@@ -10,6 +10,8 @@ Read this first. It says where the work stands, what was learned, and what comes
 - The rule this follows is in the app's CLAUDE.md under the heading A MASK AND EVERY SELECTION READ THE PHOTOGRAPH'S OWN DATA, and in decision record 032.
 - The notes' section On staging, waiting on a device pass has no entry for 2.76 to 2.79 (queue key Q-JPS-339).
 - On 12 and 13 November five documents commits were added to staging: the four pieces under What was measured, and this page. None changes the app's code, pages or tools.
+- As of 30 November 2026 staging and main are both at 76515cb, version 2.80.2 (the live `sw.js` read `const CACHE = "ips-2.80.2";` on 16 November 2026). The bullets above are kept as history and their figures are not corrected.
+- Since this page was last written these landed and were promoted: the lift solved at open no longer reads the last photograph's panel centres (5f98ff3, 14 November); the walks' install line and background run (923b54c); the control walk's undeclared control declared (bb026f8); the Keep card's Report button and its Finishing words (76515cb, promoted 16 November). The app was moved to the hub's new way on 13 November.
 
 ## The result the work serves
 Samples placed on a photograph make a mask from what they hold. The mask copies to other photographs, showing what it would take before it is applied. Where it is wrong, it is put right by placing samples there.
@@ -80,6 +82,12 @@ No connected region wrongly taken, and none wrongly left, larger than one hundre
    - What is put on top of such a model for crisp edges: notes/notes-edges.md. Of the five read, four are models needing weights and a runtime and one is a filter needing neither. Each model takes the coarse mask and the picture, or the model's own features, and reports boundary quality by its own named measure, with no hardware or licence stated for the weights. The filter the app already runs is linear in pixels, and its paper names halos and the regularisation's effect as its limits.
    - How a click is carried to a second photograph by matched features: notes/notes-carry.md. The methods match patch features of a frozen model between the first and the second picture and turn the match into points, a box or a mask prompt for the segmentation model. Two papers print different figures for the same method on the same sets, and both are recorded. No page reports a stuff region (sky, water, foliage) carried between photographs, infrared, a worst-case region as a share of the frame, an edge error in pixels, or any tablet timing.
 3. Regions: one thing for each click, joined by name. Untested on a frame. On 11 November each sample prompted apart, with every other name's centres as outside points, scored 0.8786 on the planted pictures against the joint prompt's 0.9746, and its frame masks were never opened. With the ground of 12 November made again, only the decoder runs for this.
+   - State on 30 November 2026: the plan is written in notes/regions-plan.md beside this page. It was approved on 16 November 2026 as first written. Its step 1 ran that day and ended in an eject before any frame was rendered or any mask made, so no mask of this item exists.
+   - What step 1 met: the multi-mask decoder (sam_mask_decoder_multi.onnx, 16,496,559 bytes, from the copy kept by Acly, the host answered 200) takes the same six inputs as the one-mask file (image_embeddings, point_coords, point_labels, mask_input, has_mask_input, orig_im_size) and returns masks 1x4x682x1024, iou_predictions 1x4 and low_res_masks 1x4x256x256: four masks, not three, where the one-mask file returns 1x1 of each. On a planted all-zero embedding with one point and a padding point the four scores read 0.310, 0.306, 0.603, 0.653. The copy's card says the multi decoder returns 4 masks and that the decoders were exported with export_models.py from the MobileSAM repository; its front matter says license: mit.
+   - Two changes to entry C were written after the eject and neither is approved. The first compares each of the four outputs with the one-mask file's output on one prompt. The second replaces that: it reads the export script whole first and then checks the reading on a real frame with two prompts, and makes C only where the reading and both comparisons agree. The second is in notes/regions-plan.md; the first is not in any file kept here.
+   - Entries A and B and the ground do not depend on entry C, so the stop of the whole run was wider than it needed to be.
+   - The ground step 1 made (the runtime, three model files, the eight photographs fetched) went with that session's container; step 1 of the plan makes it again.
+   - Under the hub's rules as they stand on 30 November 2026 (plans/native/running.md, An eject), nothing more is sent after an eject until a changed page is approved at the button, and that page opens with a part headed Why it stopped, whose lines open What was met, Why the page was drawn that way and How far it reaches. The next session draws that page from the saved plan.
 4. Edges: the cue stage reading the decode at full size in the band, and a band narrower than 48 pixels for thin things. At 48, NIR_3742 Built things was left with 2 counted pixels and no mask.
 5. Carrying a mask to another photograph, after the reading of item 2.
 6. Then the editor's own mask.
@@ -89,11 +97,11 @@ Set aside: a second round of placed samples on the same four frames. It would be
 ## How the next session is started
 
 - With the app alone. The hub is not picked beside it; the hub's plans/native/running.md says so.
-- The app's move to the hub's new way comes first, by the hub's plans/native/skills/app-move/SKILL.md. The reason is in two files of this app: `.claude/hooks/session-start.sh` and `tools/plan-scope-check.mjs` look for the hub in a folder beside the app, and the commit hooks are installed from there. With the app alone and no move, a commit runs no gate.
+- The app's move to the hub's new way is done (13 November 2026), so the session is started with the app alone and no move comes first.
 - The line that starts it:
 
 ```
-Move this app to the hub's new way: follow plans/native/skills/app-move/SKILL.md in njefferson/noahjefferson. Then read docs/research/2026-11-masks/HANDOFF.md on the staging branch and take up the first item under What comes next.
+Read docs/research/2026-11-masks/HANDOFF.md on the staging branch and take up item 3 under What comes next, from notes/regions-plan.md beside it.
 ```
 
 ## What the pieces of 12 November cost
@@ -159,6 +167,7 @@ HANDOFF.md is this page.
 - `notes/notes-editors.md`: Reading on how other editors make masks and selections.
 - `notes/notes-features.md`: Reading on matched features for carrying a mask to another photograph.
 - `notes/notes-prompting.md`: Reading on how a point-prompted model takes several things and a correcting click, and what the shipped decoder file is given; it chooses no method.
+- `notes/regions-plan.md`: The plan for item 3 as approved on 16 November 2026, with the state it stopped in and the second change to entry C, not approved.
 - `notes/points-decode-how-to-run.md`: How to run the click-prompted models on the photograph's own decode again.
 - `notes/points-decode-judgement-first.md`: Judgement of NIR_3461, NIR_3466, NIR_1827 and NIR_1651 (10 frame-subjects), the recipe and four model masks fed the decode, from opened pictures by a judge that built none of it.
 - `notes/points-decode-judgement-second.md`: Judgement of NIR_3742, NIR_3705, NIR_3710 and NIR_1873 (12 frame-subjects), by a second judge in the same way.
@@ -251,6 +260,7 @@ HANDOFF.md is this page.
 - `scripts/points-decode-index.mjs`: Merges the per-frame index parts of those pictures and counts the frame-subjects.
 - `scripts/points-decode-inputs.mjs`: Writes the colour and the grey picture of one frame from `placeDecode` on the guide-sized grid.
 - `scripts/points-decode-models.mjs`: Runs MobileSAM or SlimSAM on the colour and grey pictures of one frame, one joint prompt for each subject.
+- `scripts/regions-io.mjs`: Prints the inputs and outputs of the multi-mask and the one-mask decoder and runs the multi-mask one once on a planted embedding; it carries the old session's scratch paths.
 - `scripts/refine-lib.mjs`: Helpers of refine.mjs.
 - `scripts/refine.mjs`: Brings a coarse map to a picture's edges by one stage.
 - `scripts/score.mjs`: Scores one mask against one planted truth over every pixel.
