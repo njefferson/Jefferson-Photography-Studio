@@ -272,6 +272,15 @@ also=tools/openable-check.mjs
 
 also=tools/mask-turn-check.mjs
 
+# Run on every commit: the facts this app's instruction file opens with, held on
+# an infrared practice raw. Every photograph this app works on is infrared or a
+# stacked macro, and a session reasoning from visible light breaks these first:
+# the white point is found from the photograph's own data and not from the
+# balance the camera recorded, the three channels are one band with the red
+# strongest, and a raw opens with red and blue exchanged. Bundled with esbuild,
+# no browser, about the time of one decode.
+also=tools/facts-check.mjs
+
 # Run in the commit-msg hook, after the hub's own refusals (no trailer, no chat
 # link, no model name): the four-word patch-note rule. The subject of a commit
 # does not exist when pre-commit runs, so the check above can only assert the

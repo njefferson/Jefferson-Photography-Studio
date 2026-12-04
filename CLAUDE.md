@@ -1,5 +1,20 @@
 # CLAUDE.md — Jefferson-Photography-Studio
 
+## Facts first
+
+Every photograph this app works on is a stacked macro photograph or an infrared photograph, and none is an ordinary visible-light photograph, so a model, a method, a threshold or a figure made on visible-light photographs is untested on these until it is measured on them. This is permanent.
+
+The lines below are what differs from visible light. Each line ends with what fails when it is broken.
+
+1. Infrared: the three channels are not red, green and blue. All three record near-infrared through the converted camera's fixed filter, as three overlapping samples of one band, the red channel the strongest, so a colour in the picture is put there by the balance, the channel swap and the look, and is no evidence of what a thing is (`IR-SCIENCE.md` section 1). Held by `tools/facts-check.mjs`, on an infrared practice raw.
+2. Infrared: the white balance the camera recorded is not an infrared white point. On these files it is the camera's daylight default, and a raw developed at it comes out magenta with its green at nothing. The white point is found from the photograph's own data (`IR-SCIENCE.md` section 3). Held by `tools/facts-check.mjs`.
+3. Infrared: a raw opens with its balance found from the data and its red and blue exchanged after it. A file the camera rendered opens as the camera made it, and a file with one colour band cannot carry a false-colour look (the part of this file headed What opens applies). Held by `tools/facts-check.mjs` for a raw, by `tools/opens-as-shot-walk.mjs` for a camera's file, and by `tools/oneband-walk.mjs` for the one-band sentence.
+4. Infrared: foliage is bright and a clear sky is dark, because leaves reflect near-infrared and the sky scatters almost none. A frame that looks too dark, too red or wrong in its histogram by visible-light expectation is normal until shown otherwise, and bright foliage clips early with nothing under it to recover (`IR-SCIENCE.md` sections 1, 2 and 8). Held by the review alone.
+5. Infrared: a lens hot spot is light the lens adds in the middle of the frame. It is not a vignette and not part of the scene, and it is corrected as a ratio from a measured profile (`IR-SCIENCE.md` sections 1 and 9). Held by the review alone; the store of measured profiles and the report of their centre gains are held by `tools/lens-store-check.mjs` and `tools/lens-diagnostic-check.mjs`.
+6. Infrared: a mask and every selection read the photograph's own decode and never a picture an edit has drawn, because the drawn colour moves with the balance, the swap and the look (decision record 032; `placeDecode` in `src/placedecode.ts`). Held by the review alone.
+7. Stacked macro: the photograph is merged from a burst of frames of one subject, each sharp at a different depth, so no single frame is the photograph (`src/macro/stack.ts`). Held by the review alone, until a walk on the practice burst holds it.
+8. Stacked macro: the out-of-focus background of a stack is an average over its frames, on purpose, so it carries less grain than any one frame, and a focus or noise measure made for single exposures reads a right stack as softer than its best frame everywhere but on the subject: 15 of 16 cells on 13 September 2026, with the subject's cell at 1.44 times the best frame (`NOTES.md`, The macro stacker, measured on a real burst for the first time). Held by the review alone, until a walk on the practice burst holds it.
+
 Read the short page first, at /root/.claude/hub/plans/native/page.md. If that file is absent, the hub is not installed in this session: say so before any work, and commit and push nothing until the owner has answered.
 
 > **Inherits the [Universal App Doctrine](https://github.com/njefferson/noahjefferson/blob/main/DOCTRINE.md)**
