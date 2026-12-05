@@ -1,0 +1,20 @@
+DONE
+The step serves goal 1 and the owner's asks; nothing seen moved either answer.
+Photographs: all eight are infrared raws (NEF) as the editor opens them, none a stacked macro and none an ordinary visible-light photograph; every picture title says the frame is infrared. The coarse maps (A) come from a model trained on visible-light photographs. Nothing was read from how a visible-light photograph would look.
+
+Done: wrote S/scratch/edges-compose.mjs (whole pictures and places), S/scratch/edges-fine.mjs (magnified pictures) and S/scratch/edges-index.mjs, from the kept scripts, with paths under S only. Ran them as children of the runner, three frames at most side by side: compose labels ecomp1 to ecomp3, fine labels efine1 to efine3, index label eidx1. Outputs in S/progress/step-452-ecomp*, efine*, eidx1-idx.txt.
+
+Plant lines, as known, in every run:
+- compose: layout whole 1576 by 790; innerEdge counts 8, places 2,1 3,2 2,3; square side 42, area 0.0101, side 228.5 on 2800 by 1864; no edge true true false; wrap 3 lines, longest 79.
+- fine: plant 1 borders 12 and 12 display pixels; plant 2 100,75,139 three times; plant 3 layout 1484 by 1599, longer side 1599 under 1600, and every picture written 1484 by 1599, true; none split in two.
+- index: 5 frame-subjects in the planted parts, 1 missing.
+- runner plant: exit code 7 each run.
+Edges-layout plant of the kept compose script was dropped, because this compose draws no edges picture (the crops are drawn by edges-fine.mjs).
+
+Result: real line of the index: 22 frame-subjects, 88 mask lines, 264 places, 0 with no mask, 0 files missing. 22 whole pictures (1576 by 790) and 22 magnified pictures (1484 by 1599) stand in S/edges/pictures, with index.txt, index.json, index-<frame>.json (8) and fine-index-<frame>.json (8).
+
+Opened with the Read tool: whole and magnified pictures of NIR_3461 Built things (a lattice), NIR_1827 Sky (a tree line) and NIR_3742 Built things (thin things). Every panel, crop, line, band border, title and the white square drawn; the four masks in order A, G, F48, F16 on all six.
+
+Files written, all under S: scratch/edges-compose.mjs, scratch/edges-fine.mjs, scratch/edges-index.mjs, scratch/step452-job.json (rewritten for each run), edges/pictures/* as above, progress/step-452-ecomp1..3, efine1..3, eidx1 files.
+Found: the places of a mask follow its own edge, so one place of G or F48 on NIR_3461 Built things sits on wire edges at the frame's border (for example F48 place 1 at 102,591, G place 3 at 380,1369); the judges meet different places for different masks.
+Found: the runner masks any run of seven or more hex characters, so the session folder prints as masked-1b25-50b3-8ab5-masked in every child output.

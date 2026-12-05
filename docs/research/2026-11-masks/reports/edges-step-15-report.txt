@@ -1,0 +1,25 @@
+DONE
+The step serves goal 1 and the owner's asks; nothing seen moved either answer.
+Photographs: all eight are infrared raws (NEF), none a stacked macro; NIR_3719.JPG is a camera JPEG of an infrared photograph. Nothing was reasoned from visible light.
+
+Ground, read as standing and used as it was: the eight frames as they open (S/research/whole/frames, 16 files), helpers png.mjs, draw.mjs, edt.mjs and samples.json, the decode bundle S/scratch/step452-bundle.mjs with entry, build script and runner, and the 22 coarse masks A-<frame>-<slug>.png in S/regions/masks. Nothing was made again.
+
+Fetch by the direct link (resolve of R/tools/owner-images.mjs, cache S/owner-fetch/link, script S/scratch/edges-fetch.mjs, run label fetch1). Plant: NIR_9999.NEF came back REFUSED, 1 of 1. None of the nine stood before this run; all nine came whole, size on disk equal to the index:
+NIR_3461.NEF 27,154,902; NIR_3466.NEF 27,483,983; NIR_1827.NEF 25,589,926; NIR_1651.NEF 27,445,029; NIR_3742.NEF 29,490,450; NIR_3705.NEF 28,626,743; NIR_3710.NEF 30,522,280; NIR_1873.NEF 30,307,179; NIR_3719.JPG 8,603,093. Each took 1 to 2 seconds.
+
+The running page's line, run once on the connector's saved file: jq printed "jq: parse error: Invalid numeric literal at line 1, column 21" and by-the-line.bin is 0 bytes; the saved file is 8,603,093 bytes (the saved file is the photograph itself, not text).
+cmp of the saved file against S/owner-fetch/link/NIR_3719.JPG: no difference. So the connector's route comes whole only for a file under its 10 MB limit (NIR_3719.JPG), and saves the photograph itself so the line's command has nothing to turn; the direct link came whole for all nine.
+
+Stage of 12 November made again as entry G: S/scratch/edges-stage-guide.mjs, from F/scripts/cue-edge-stage.mjs with the paths, G name, way two only, index-G files, the share print, and one added path change: JPS_OWNER_CACHE is set to S/owner-fetch/link at its head so the decode reads the raws just fetched and nothing is fetched twice. Grep for masks-decode: nothing. Run as children of the runner, three side by side at most, labels gstage1, gstage2, gstage3. Each of the eight runs printed every plant line as known: plant step 0.00 1.00; plant weights one 0.0000; PLANT cut at 100 reported as failing (as it must); plant stage way one and way two column read 200, within 3.
+22 G masks written, 0 without a mask. Decode and count 2.4 to 3.2 seconds a frame, each mask 1.0 to 1.9 seconds, a frame 8.0 to 12.0 seconds in all.
+
+G's shares at a half (percent), all eleven held figures within 0.05 (read equal to two places):
+NIR_3742 Sky 11.24 (held 11.24), Water 21.75 (21.75), Foliage 46.04 (46.04), Built things 5.85;
+NIR_3461 Sky 59.44 (59.44), Foliage 24.58 (24.58), Built things 15.56 (15.56);
+NIR_1873 Foliage 60.24 (60.24), Water 15.06 (15.06);
+NIR_3710 Sky 48.24 (48.24), Foliage 32.98 (32.98), Built things 3.61 (3.61);
+others, no held figure: NIR_3466 Sky 59.48, Built things 8.62, Foliage 16.44; NIR_1827 Sky 80.69, Foliage 18.07; NIR_1651 Foliage 47.62, Sky 51.78; NIR_3705 Sky 49.67, Foliage 40.66, Built things 7.64.
+
+Files written, all under S: scratch/edges-fetch.mjs, scratch/edges-stage-guide.mjs, scratch/step452-job.json (rewritten for each run), owner-fetch/link (nine files), owner-fetch/connector/by-the-line.bin (0 bytes), edges/masks/G-<frame>-<slug>.png (22) and edges/masks/index-G-<frame>.json (8), progress/step-452-fetch1-*, gstage1-*, gstage2-*, gstage3-* and the run files.
+Found: the runner's mask hides a run of seven or more hex characters, so the session folder's name prints as masked-1b25-50b3-8ab5-masked in every child output; paths in the outputs are read from the script, not from the printed text.
+Found: the runner runs up to four children side by side and this page caps a stage job at three, so the eight frames were sent as three runs of 3, 3 and 2.

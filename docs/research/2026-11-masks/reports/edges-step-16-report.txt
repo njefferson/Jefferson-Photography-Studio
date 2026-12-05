@@ -1,0 +1,48 @@
+DONE
+The step serves goal 1 and the owner's asks; nothing seen moved either answer.
+Photographs: all eight are infrared raws (NEF), none a stacked macro and none an ordinary visible-light photograph. The coarse maps (A) come from a model trained on visible-light photographs. The stage reads the decode's own red share, blue share and lightness under the file's own gains; nothing was reasoned from visible light.
+
+Done: the entry S/scratch/step452-entry.ts gained the two export lines and the bundle was built again (runner label build16: "bundled"). S/scratch/edges-stage-full.mjs was written from edges-stage-guide.mjs and run, as children of the runner, on NIR_3742 alone (label fstage1) and then on the other seven in four job files of two, two, two and one (labels fstage2 to fstage5). Output files: S/progress/step-452-fstage1-f3742.txt, fstage2-f3461 and f3466, fstage3-f1827 and f1651, fstage4-f3705 and f3710, fstage5-f1873.
+
+Plants, each made to fail once before it was trusted, read the same in all eight runs:
+- plant step: 0.00 1.00 (known 0.00 and 1.00).
+- plant weights one: largest difference 0.0000 (known 0.0000).
+- PLANT wrong expectation (cut at column 110): read column 100, reported as failing, as it must.
+- plant full-size stage, planted frame stepping at column 200, map misplaced to 220: band 48 read column 200, within 3 (counted 5,280: band 4,440, sure 420 and 420); band 16 read column 200, within 3 (counted 2,118: band 1,880, sure 112 and 126).
+- plant arithmetic on each frame, the arithmetic box-averaged over the guide's own source blocks against buildSkyGuide (guide 1024 by 682): largest red or blue share difference with the file's gains 0.000000 (must be within 0.0005), with gains of one between 0.2036 and 0.2308 (must not be); largest lightness difference 0.000000. Read as known on every frame.
+Gains read from the files (red, green, blue): NIR_3742 1.000, 1.867, 3.023; NIR_3461 1.000, 1.918, 3.296; NIR_3466 1.000, 1.928, 3.348; NIR_1827 1.000, 1.907, 3.224; NIR_1651 1.000, 1.873, 3.017; NIR_3705 1.000, 1.881, 3.078; NIR_3710 1.000, 1.877, 3.039; NIR_1873 1.000, 1.832, 2.829.
+
+Result: 22 F48 masks and 22 F16 masks written, none without a mask (the fit gave a recipe at both band widths for every subject). Each is 2,800 by 1,864, one byte a pixel. Index files S/edges/masks/index-F-<frame>.json (8), each mask's sure counts, band pixels, counted pixels, pixels each side of the fit, seconds, share at a half. The count script confirmed 44 F files stand.
+
+Share at a half (percent of bytes of 128 or more), A | G | F48 | F16:
+NIR_3461 Sky 57.53 | 59.44 | 58.59 | 57.81
+NIR_3461 Foliage 22.32 | 24.58 | 24.45 | 22.68
+NIR_3461 Built things 13.57 | 15.56 | 17.98 | 15.68
+NIR_3466 Sky 58.60 | 59.48 | 59.32 | 59.30
+NIR_3466 Built things 9.21 | 8.62 | 8.60 | 8.89
+NIR_3466 Foliage 17.36 | 16.44 | 17.26 | 17.48
+NIR_1827 Sky 77.88 | 80.69 | 80.26 | 79.52
+NIR_1827 Foliage 17.16 | 18.07 | 18.91 | 19.72
+NIR_1651 Foliage 46.62 | 47.62 | 48.02 | 47.44
+NIR_1651 Sky 49.91 | 51.78 | 50.72 | 50.89
+NIR_3742 Sky 10.64 | 11.24 | 11.01 | 10.91
+NIR_3742 Water 22.93 | 21.75 | 22.44 | 22.87
+NIR_3742 Built things 7.55 | 5.85 | 5.87 | 9.25
+NIR_3742 Foliage 39.90 | 46.04 | 46.61 | 45.55
+NIR_3705 Sky 48.88 | 49.67 | 49.01 | 49.15
+NIR_3705 Foliage 38.22 | 40.66 | 40.67 | 40.82
+NIR_3705 Built things 7.78 | 7.64 | 8.60 | 8.22
+NIR_3710 Sky 47.52 | 48.24 | 48.22 | 47.99
+NIR_3710 Foliage 27.61 | 32.98 | 37.16 | 32.21
+NIR_3710 Built things 3.33 | 3.61 | 3.56 | 3.38
+NIR_1873 Foliage 46.08 | 60.24 | 60.25 | 57.77
+NIR_1873 Water 14.16 | 15.06 | 15.07 | 14.98
+
+Seconds seen (whole run of a frame, including the decode, the arithmetic plant and the full-size reading): NIR_3742 26.0; NIR_3461 20.9; NIR_3466 21.0; NIR_1827 15.8; NIR_1651 15.6; NIR_3705 19.0; NIR_3710 18.1; NIR_1873 14.7. The full-size reading took 0.9 to 1.1 seconds a frame; each mask 1.7 to 2.7 seconds. Far under the 25 minute bound.
+
+Red check met once: the summary script S/scratch/edges-shares16.mjs (written in this send) printed a plant share of 20.00 because its planted list held two bytes at 128 or more and not three; the plant was my error, the script's arithmetic was right. The plant list was repaired in that file alone and the script run again (label shares16b): plant 30.00, the same 22 rows.
+
+Files written, all under S: scratch/step452-entry.ts (two lines added), scratch/step452-bundle.mjs (built again), scratch/edges-stage-full.mjs, scratch/edges-shares16.mjs, scratch/step452-job.json (rewritten for each run), edges/masks/F48-<frame>-<slug>.png (22), edges/masks/F16-<frame>-<slug>.png (22), edges/masks/index-F-<frame>.json (8), progress/step-452-build16-*, fstage1-* to fstage5-*, shares16-*, shares16b-* and the run files.
+Found: the sure pixels of F48 and F16 are still thinned to every third pixel of every third row for the fit, as the page says; the fit read 2,519 to 60,659 sure pixels each side, but NIR_1873 Foliage at band 16 gave only 2,519 subject and 2,348 other pixels, the smallest, and its share moved from 60.25 (F48) to 57.77 (F16); the judges will see whether that mask changed for the worse.
+Found: the runner's mask hides a run of seven or more hex characters, so the session folder's name prints as masked-1b25-50b3-8ab5-masked in every child output; figures are printed with commas for the same reason.
+Found: the first plant of a count script that I wrote read wrong by my own error (see the red check above); nothing outside that script was affected.

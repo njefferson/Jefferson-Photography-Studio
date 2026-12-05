@@ -1,0 +1,7 @@
+DONE
+The step serves the plan's goal, the goal still serves the asks, and nothing seen moved either answer.
+File written: S/edges/judgement/edges-judgement-one.md
+All 44 pictures (22 whole, 22 magnified) under S/edges/pictures were opened with the Read tool, each pair read before its section was written; no step report, builder note or other judgement file was read first or at all, and edges-judgement-two.md and step 19's report were never opened.
+Counts as grepped from the file: 176 MARK, 264 PLACE, 44 WORD lines; the count block at its foot matches.
+Found: the edges-judgement-one.md entries rest on distances estimated by eye from the magnified crops; none was measured.
+Found: NIR_1873 Foliage, the bright foreground pine boughs at the lower right are taken by none of the four masks (region not met for all four); NIR_1873 Water region marks are Uncertain for all four because the murky grey under the boughs cannot be told from the picture.

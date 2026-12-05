@@ -94,7 +94,12 @@ No connected region wrongly taken, and none wrongly left, larger than one hundre
    - Entries A and B and the ground do not depend on entry C, so the stop of the whole run was wider than it needed to be.
    - The ground step 1 made (the runtime, three model files, the eight photographs fetched) went with that session's container; step 1 of the plan makes it again.
    - Under the hub's rules as they stand on 30 November 2026 (plans/native/running.md, An eject), nothing more is sent after an eject until a changed page is approved at the button, and that page opens with a part headed Why it stopped, whose lines open What was met, Why the page was drawn that way and How far it reaches. The next session draws that page from the saved plan.
-4. Edges: the cue stage reading the decode at full size in the band, and a band narrower than 48 pixels for thin things. At 48, NIR_3742 Built things was left with 2 counted pixels and no mask.
+4. Done: edges, the cue stage reading the decode at full size in the band, on 4 December 2026.
+   - What was measured: on the eight infrared photographs and 22 frame-subjects, from the photograph's own decode, the first sample set only. Four masks for each frame-subject: A, MobileSAM's coarse map as it is; G, the cue stage of 12 November made again unchanged (guide of 2.7 frame pixels to a sample, band 48), its shares at a half held to the record on all eleven held figures; F48, the same stage with every cue and the lightness read from the decode at the frame's own size and every band pixel counted; F16, as F48 with a band of 16. All 88 masks were made, NIR_3742 Built things included. Two judges that built none of it read 22 whole and 22 magnified pictures (notes/edges-judgement-one.md and notes/edges-judgement-two.md; how to run it again is notes/edges-how-to-run.md).
+   - The counts, judge one then judge two, region clause met, edge clause met, both met, over the 22: A 20 and 19, 2 and 4, 2 and 4; G 17 and 19, 10 and 13, 9 and 13; F48 17 and 17, 5 and 11, 5 and 10; F16 17 and 20, 7 and 14, 7 and 14. Both judges mark both clauses met, and at least one does: A 2 and 4, G 8 and 14, F48 5 and 10, F16 7 and 14. Over the five Built things frame-subjects, both met: A 1 and 3, G 1 and 1, F48 0 and 1, F16 2 and 4. Words, better, same, worse, broken: F48 against G 3, 8, 11, 0 and 5, 11, 6, 0; F16 against F48 10, 9, 3, 0 and 8, 11, 3, 0. The judges gave the same word on 136 of 176 marks, 195 of 264 places and 20 of 44 words.
+   - What it shows: reading the decode at full size with the band left at 48 did not bring the line nearer (F48 worse than G on 11 and 6 of 22); narrowing the band to 16 was better than F48 for both judges (better on 10 and 8, worse on 3 and 3) and met both clauses most often on Built things, but against G the judges differ in direction on the edge clause, so that difference is within what two readings differ by; no entry meets both clauses on most of the 22; the region faults stay (the pine boughs of NIR_1873 Foliage, the beach tree in NIR_3742 Built things). It chooses no method, and record 111 stays open.
+   - What it does not show: any sample set but the first, any photograph but these eight, the device, or a full-size reading built inside the app. The findings are queue keys Q-JPS-407 onward.
+   - The item's earlier words, kept as history: Edges: the cue stage reading the decode at full size in the band, and a band narrower than 48 pixels for thin things. At 48, NIR_3742 Built things was left with 2 counted pixels and no mask.
 5. Carrying a mask to another photograph, after the reading of item 2.
 6. Then the editor's own mask.
 
@@ -107,7 +112,7 @@ Set aside: a second round of placed samples on the same four frames. It would be
 - The line that starts it:
 
 ```
-Read docs/research/2026-11-masks/HANDOFF.md on the staging branch and take up item 4 under What comes next.
+Read docs/research/2026-11-masks/HANDOFF.md on the staging branch and take up item 5 under What comes next.
 ```
 
 ## What the pieces of 12 November cost
@@ -130,6 +135,12 @@ Each ran on the cheapest tier the worker and checker roles name. Tokens are as t
 Each ran on the cheapest tier the worker and checker roles name, sent by the hub's run script with the top tier sending no step.
 - The regions measurement: eight sends, seven workers and one checker, with the landing among them. The runner lines of the container printed their California times from 11:30 (the decode bundle's run, label bundle1) to 11:37 (the picture index, label index1) on 30 November 2026 for the ground, the masks and the pictures, and 11:44 for the count of the two judgement files; the judges' two sends and the commit's send are between and after those lines and carry no runner line.
 - One red check in a worker's own script (the stated figures of a layout plant, 1132 and 2352, were the worker's arithmetic and the instrument's 1130 and 2344 were right), repaired once by correcting the stated figures in the script's text, with no assertion loosened.
+
+## What the piece of 4 December cost
+
+Each ran on the cheapest tier the worker and checker roles name, sent by the hub's run script with the top tier sending no step.
+- The edges measurement and the facts check at the head of the instruction file, in two commits: twelve steps, of which the facts check and the head took steps 11 to 14 (the first send of step 12 was refused by a commit check whose name was not read from truncated output, and a later send made the commit) and the edges measurement steps 15 to 22, with two checkers (steps 13 and 21) and the landing sends. Wall times are not recorded in the reports. The seconds the reports give: the direct-link fetch of nine files 1 to 2 seconds each; G a frame 8.0 to 12.0 seconds; F48 and F16 together a frame 14.7 to 26.0 seconds, NIR_3742 the longest.
+- One red check in a worker's own script (a plant list of the shares script held two bytes at 128 or more and not three), repaired once by correcting the plant list, with no assertion loosened.
 
 ## What is not in this folder, and how to get it again
 - The models. SlimSAM's ONNX files from Xenova/slimsam-77-uniform on Hugging Face, in its folder named onnx. MobileSAM's ONNX encoder and single-mask decoder from the copy kept by Acly. DINOv2 small from Xenova/dinov2-small, the file onnx/model_q4f16.onnx, 12,917,198 bytes, which runs at 224 by 224 only. They ran in node through onnxruntime-node 1.31.1, installed with no install script. The model files come from the host us.aws.cdn.hf.co, which the session's network must allow. reports/ holds the addresses and the handling.
@@ -159,6 +170,9 @@ HANDOFF.md is this page.
 - `notes/edge-chosen.txt`: The edge stage and setting chosen by step 436's rule (plain, radius 16, regularisation 0.001), with the rule.
 - `notes/edge-notes.md`: Notes on the edge stages measured alone.
 - `notes/edge-scores.md`: Scores of the edge stages.
+- `notes/edges-how-to-run.md`: How to run the edges measurement again: the fetch by each route with every size, what the running page's command printed, the settings, the order of every run with its plant lines, the seconds seen and what none of it shows.
+- `notes/edges-judgement-one.md`: Judgement of the 22 frame-subjects' four masks (A, G, F48, F16) on the region clause and the edge clause at three places each, with a word for F48 against G and for F16 against F48, from opened pictures by a judge that built none of it.
+- `notes/edges-judgement-two.md`: Judgement of the same 22 frame-subjects by a second judge in the same way.
 - `notes/fine-judgement-one.md`: Judgement of the evening's 88 masks read again with the edges magnified three times, all 22 frame-subjects, by a judge that built none of it.
 - `notes/fine-judgement-two.md`: Judgement of the same 88 masks and 22 frame-subjects by a second judge in the same way.
 - `notes/fine-read-how-to-run.md`: How to make the magnified pictures of the fine read again.
@@ -199,6 +213,11 @@ HANDOFF.md is this page.
 - `reports/cue-edge-step-2-first-report.txt`: Report of the first judge of step 2.
 - `reports/cue-edge-step-2-second-report.txt`: Report of the second judge of step 2.
 - `reports/cue-edge-step-3-report.txt`: Report of step 3: the record and the commit.
+- `reports/edges-step-15-report.txt`: Report of step 15 of the edges measurement: the fetch by each route, the comparison, and the stage of 12 November made again as entry G with its shares against the held figures.
+- `reports/edges-step-16-report.txt`: Report of step 16: the stage reading the decode at full size, the 44 masks of F48 and F16, every plant line and each mask's share beside A's and G's.
+- `reports/edges-step-17-report.txt`: Report of step 17: the 22 whole pictures, the 22 magnified pictures and the index.
+- `reports/edges-step-18-report.txt`: Report of step 18: the first judge.
+- `reports/edges-step-19-report.txt`: Report of step 19: the second judge, with its counts.
 - `reports/fine-read-step-1-report.txt`: Report of step 1 of the fine read: the 22 magnified pictures and the plant lines.
 - `reports/fine-read-step-2-one-report.txt`: Report of the first judge of step 2 of the fine read.
 - `reports/fine-read-step-2-two-report.txt`: Report of the second judge of step 2 of the fine read.
@@ -274,6 +293,13 @@ HANDOFF.md is this page.
 - `scripts/decode-lib.mjs`: Helpers of the decode composing scripts.
 - `scripts/draw.mjs`: Draws rectangles, circles and letters on RGB byte pictures.
 - `scripts/edt.mjs`: Exact Euclidean distance transform.
+- `scripts/edges-compose.mjs`: Whole pictures of one frame for A, G, F48 and F16 and each mask's three places along its own edge.
+- `scripts/edges-count.mjs`: Counts the two judgement files' MARK, PLACE and WORD lines anywhere in a line, the judges' agreement and the frame-subjects where both and where at least one judge marks both clauses met.
+- `scripts/edges-fetch.mjs`: Fetches the eight infrared raws and one camera JPEG through the app's one door by the direct link and prints each size against the index's.
+- `scripts/edges-fine.mjs`: Magnified pictures of one frame, each mask's three places as a row of three crops.
+- `scripts/edges-index.mjs`: Joins the per-frame parts of those pictures and counts the frame-subjects, mask lines, places and missing files.
+- `scripts/edges-stage-full.mjs`: Reads one frame's decode at full size and makes F48 and F16, the cue stage with a band of 48 and of 16, with the arithmetic plant against the sky guide.
+- `scripts/edges-stage-guide.mjs`: Makes the cue stage of 12 November again for one frame as entry G; the scripts of this piece read the scratch folder from the environment variable EDGES_SCRATCH.
 - `scripts/fine-read-index.mjs`: Merges the per-frame index parts of the magnified pictures and counts the frame-subjects and places.
 - `scripts/fine-read-pictures.mjs`: Magnified edges picture of one frame: for each mask's three places the context crop, the bare crop at three times and the banded crop.
 - `scripts/png.mjs`: Small PNG reader and writer.

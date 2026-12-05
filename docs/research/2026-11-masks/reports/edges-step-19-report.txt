@@ -1,0 +1,6 @@
+DONE
+The step serves the plan's goal (judging four masks on eight infrared frames from opened pictures), that goal still serves the asks as the plan states them, and nothing seen moved either answer.
+Opened with the Read tool before writing anything: all 22 whole pictures and all 22 magnified pictures under S/edges/pictures, every frame read as infrared. Judgement-one and step 18's report were not opened.
+Written: S/edges/judgement/edges-judgement-two.md. Counts by Grep: 176 MARK, 264 PLACE, 44 WORD; the count lines at its foot match the marks.
+Region marks (met / not met): A 19/3, G 19/3, F48 17/5, F16 20/2. Edge marks (met / not met / Uncertain): A 4/17/1, G 13/9/0, F48 11/7/4, F16 14/5/3. Both clauses met: A 4, G 13, F48 10, F16 14; over Built things alone A 3, G 1, F48 1, F16 4. F48 against G: better 5, same 11, worse 6. F16 against F48: better 8, same 11, worse 3.
+Found: in the file the 88 region MARK lines follow the sentence on the same line, not at the start of a line; a counting script that reads MARK at line start would see only 88 of 176, so step 20's counter must match MARK anywhere in the line.
