@@ -2654,6 +2654,9 @@ Q-JPS-424: item 6 of the facts at the head, that a mask and every selection read
 Q-JPS-425: the second sentence of item 4 of the facts at the head, that bright foliage clips early with nothing under it to recover, has no test (the page of 5 December 2026; the walks for the facts at the head of the instruction file).
 Q-JPS-426: of item 5 of the facts at the head, that a profile measures its lens truly has no test (the page of 5 December 2026; the walks for the facts at the head of the instruction file).
 Q-JPS-427: the correction of item 5 of the facts at the head, the hot spot taken away in the middle as a ratio with its own inverse, has no kept test; its trial, tools/hot-spot-trial.mjs, stands with its figures and reads FAIL on two shipped profiles (the page of 5 December 2026; the walks for the facts at the head of the instruction file).
+Q-JPS-428: under the plant that exchanges red and blue, the sample-decode walk's second check reads FAIL on the rows' shape (the words or names of a row differ, so no number was compared) and not on a figure past 0.002; the swap moves the best-two-cues and threshold-side words as well as figures, so the plant shows the check can fail but not that the 0.002 figure test alone fails (the page of 11 December 2026, first round; the walk for the decode at the test page's count of samples).
+Q-JPS-429: the run of 7 December's push step returned its result and wrote no report file (the page of 11 December 2026, first round; the walk for the decode at the test page's count of samples).
+Q-JPS-430: of item 6 of the facts at the head, the editor's own Sky mask and every selection but the test page's count of samples have no test (the page of 11 December 2026, first round; the walk for the decode at the test page's count of samples).
 
 ## Confirmed
 
