@@ -1,0 +1,83 @@
+DONE
+Step 55 serves the plan: the count ran with its plants read as known, the note stands and the copies are in the folder, and nothing seen moved the goal or the asks.
+Run label ccnt1, one run, no repair. Runner summary: California time: 12/14/2026, 10:39:41 AM (the date is 14 December 2026). Child output: S/progress/step-452-ccnt1-ccount.txt (S = the session scratchpad). Script: S/scratch/carry-count.mjs. Counts file: S/carry/judgement/carry-counts.txt.
+Plant lines, all read as known:
+plant: marks agree 7 of 9, words agree 4 of 6
+plant, made to fail: a file read against itself reads 9 of 9 marks, which is not the known 7
+plant: P met where T is not met, by both 0, by at least one 1 (known 0 and 1)
+Every line the count printed:
+files read: judge one 66 MARK lines and 44 WORD lines; judge two 66 MARK lines and 44 WORD lines (each should be 66 and 44)
+== all 22 pair-subjects ==
+judge one: 66 MARK lines, 44 WORD lines
+  region clause, entry T: met 20, not met 1, Uncertain 1, not made 0
+  region clause, entry P: met 11, not met 10, Uncertain 1, not made 0
+  region clause, entry M: met 11, not met 10, Uncertain 1, not made 0
+  word against T, entry P: better 0, same 12, worse 6, broken 4, not made 0
+  word against T, entry M: better 0, same 12, worse 6, broken 4, not made 0
+judge two: 66 MARK lines, 44 WORD lines
+  region clause, entry T: met 20, not met 1, Uncertain 1, not made 0
+  region clause, entry P: met 12, not met 10, Uncertain 0, not made 0
+  region clause, entry M: met 10, not met 10, Uncertain 2, not made 0
+  word against T, entry P: better 0, same 12, worse 6, broken 4, not made 0
+  word against T, entry M: better 0, same 11, worse 7, broken 4, not made 0
+agreement: the two judges wrote the same word on 60 of 66 marks and on 41 of 44 words
+  marks of entry T: 20 of 22
+  marks of entry P: 21 of 22
+  marks of entry M: 19 of 22
+  words of entry P: 22 of 22
+  words of entry M: 19 of 22
+entry T marked met: judge one 20, judge two 20, both judges 19, at least one 21
+entry P marked met: judge one 11, judge two 12, both judges 11, at least one 12
+entry M marked met: judge one 11, judge two 10, both judges 10, at least one 11
+entry P marked met where T is not marked met: judge one 0 [], judge two 0 []; both judges 0, at least one 0
+entry M marked met where T is not marked met: judge one 0 [], judge two 0 []; both judges 0, at least one 0
+== the eight pair-subjects of the first three pairs (the pairs of 11 November) ==
+judge one: 24 MARK lines, 16 WORD lines
+  region clause, entry T: met 6, not met 1, Uncertain 1, not made 0
+  region clause, entry P: met 4, not met 3, Uncertain 1, not made 0
+  region clause, entry M: met 5, not met 2, Uncertain 1, not made 0
+  word against T, entry P: better 0, same 5, worse 3, broken 0, not made 0
+  word against T, entry M: better 0, same 6, worse 2, broken 0, not made 0
+judge two: 24 MARK lines, 16 WORD lines
+  region clause, entry T: met 7, not met 1, Uncertain 0, not made 0
+  region clause, entry P: met 5, not met 3, Uncertain 0, not made 0
+  region clause, entry M: met 5, not met 2, Uncertain 1, not made 0
+  word against T, entry P: better 0, same 5, worse 3, broken 0, not made 0
+  word against T, entry M: better 0, same 6, worse 2, broken 0, not made 0
+agreement: the two judges wrote the same word on 20 of 24 marks and on 14 of 16 words
+  marks of entry T: 7 of 8
+  marks of entry P: 7 of 8
+  marks of entry M: 6 of 8
+  words of entry P: 8 of 8
+  words of entry M: 6 of 8
+entry T marked met: judge one 6, judge two 7, both judges 6, at least one 7
+entry P marked met: judge one 4, judge two 5, both judges 4, at least one 5
+entry M marked met: judge one 5, judge two 5, both judges 5, at least one 5
+entry P marked met where T is not marked met: judge one 0 [], judge two 0 []; both judges 0, at least one 0
+entry M marked met where T is not marked met: judge one 0 [], judge two 0 []; both judges 0, at least one 0
+== the fourteen pair-subjects of the other five pairs ==
+judge one: 42 MARK lines, 28 WORD lines
+  region clause, entry T: met 14, not met 0, Uncertain 0, not made 0
+  region clause, entry P: met 7, not met 7, Uncertain 0, not made 0
+  region clause, entry M: met 6, not met 8, Uncertain 0, not made 0
+  word against T, entry P: better 0, same 7, worse 3, broken 4, not made 0
+  word against T, entry M: better 0, same 6, worse 4, broken 4, not made 0
+judge two: 42 MARK lines, 28 WORD lines
+  region clause, entry T: met 13, not met 0, Uncertain 1, not made 0
+  region clause, entry P: met 7, not met 7, Uncertain 0, not made 0
+  region clause, entry M: met 5, not met 8, Uncertain 1, not made 0
+  word against T, entry P: better 0, same 7, worse 3, broken 4, not made 0
+  word against T, entry M: better 0, same 5, worse 5, broken 4, not made 0
+agreement: the two judges wrote the same word on 40 of 42 marks and on 27 of 28 words
+  marks of entry T: 13 of 14
+  marks of entry P: 14 of 14
+  marks of entry M: 13 of 14
+  words of entry P: 14 of 14
+  words of entry M: 13 of 14
+entry T marked met: judge one 14, judge two 13, both judges 13, at least one 14
+entry P marked met: judge one 7, judge two 7, both judges 7, at least one 7
+entry M marked met: judge one 6, judge two 5, both judges 5, at least one 6
+entry P marked met where T is not marked met: judge one 0 [], judge two 0 []; both judges 0, at least one 0
+entry M marked met where T is not marked met: judge one 0 [], judge two 0 []; both judges 0, at least one 0
+Note: written to docs/research/2026-11-masks/notes/carry-how-to-run.md. Copies made: four scripts, two judgement files, reports of steps 51 to 54 (as carry-step-51-report.txt to carry-step-54-report.txt) and this report (as carry-step-55-report.txt). No file held the scratchpad's full path, so no copy was edited.
+Found: carry-compose.mjs, carry-index.mjs and carry-count.mjs print no seconds, so the note's seconds part holds only carry-models.mjs (25.9 s) and records no wall time for the compose, index, count or judges.

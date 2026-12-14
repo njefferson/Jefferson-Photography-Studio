@@ -100,7 +100,12 @@ No connected region wrongly taken, and none wrongly left, larger than one hundre
    - What it shows: reading the decode at full size with the band left at 48 did not bring the line nearer (F48 worse than G on 11 and 6 of 22); narrowing the band to 16 was better than F48 for both judges (better on 10 and 8, worse on 3 and 3) and met both clauses most often on Built things, but against G the judges differ in direction on the edge clause, so that difference is within what two readings differ by; no entry meets both clauses on most of the 22; the region faults stay (the pine boughs of NIR_1873 Foliage, the beach tree in NIR_3742 Built things). It chooses no method, and record 111 stays open.
    - What it does not show: any sample set but the first, any photograph but these eight, the device, or a full-size reading built inside the app. The findings are queue keys Q-JPS-407 onward.
    - The item's earlier words, kept as history: Edges: the cue stage reading the decode at full size in the band, and a band narrower than 48 pixels for thin things. At 48, NIR_3742 Built things was left with 2 counted pixels and no mask.
-5. Carrying a mask to another photograph, after the reading of item 2.
+5. Done: carrying a mask to another photograph by matched features, on 14 December 2026.
+   - What was measured: on eight pairs of the eight infrared photographs and 22 pair-subjects, from each photograph's own decode (the colour picture, 1,024 by 682, one encode for each photograph), the first sample set only, no edge stage. Three masks for each pair-subject on the second photograph: T, the mask made on 30 November from samples placed on the second photograph itself; P, one point in and one point out taken from the mean likeness of MobileSAM's own features to the first photograph's mask; M, the first photograph's samples carried by a two-way match of those features and given as one joint prompt. Neither carried mask had a sample on the second photograph. How to run it again is notes/carry-how-to-run.md.
+   - The counts, judge one then judge two, region clause met, not met, Uncertain, not made, over the 22: T 20, 1, 1, 0 and 20, 1, 1, 0; P 11, 10, 1, 0 and 12, 10, 0, 0; M 11, 10, 1, 0 and 10, 10, 2, 0. Words against T, better, same, worse, broken, not made: P 0, 12, 6, 4, 0 and 0, 12, 6, 4, 0; M 0, 12, 6, 4, 0 and 0, 11, 7, 4, 0. The two judges gave the same word on 60 of 66 marks and 41 of 44 words (notes/carry-judgement-one.md and notes/carry-judgement-two.md).
+   - Over the eight pair-subjects of the three pairs of 11 November (NIR_3705 to NIR_3710, NIR_3461 to NIR_3466, NIR_3742 to NIR_1873), region clause met by judge one and by judge two: T 6 and 7; P 4 and 5; M 5 and 5. The app's own recipe copied on those eight read better 4, same 2, worse 2 against the second photograph's own recipe mask on 11 November.
+   - What it shows, by the counts alone: both judges mark the region clause met for P on 11 of 22 and for M on 10, where they do for T on 19; at least one judge does for P on 12, for M on 11 and for T on 21. P was not made on 0 and M on 0. It chooses no method, and record 111 stays open.
+   - What it does not show: the edge clause, any sample set but the first, any photograph outside these eight, the two published ways whole, a second model's features, the device. The findings are queue keys Q-JPS-431 onward.
 6. Then the editor's own mask.
 
 Set aside: a second round of placed samples on the same four frames. It would be a fifth measurement inside the same eight photographs.
@@ -112,7 +117,7 @@ Set aside: a second round of placed samples on the same four frames. It would be
 - The line that starts it:
 
 ```
-Read docs/research/2026-11-masks/HANDOFF.md on the staging branch and take up item 5 under What comes next.
+Read docs/research/2026-11-masks/HANDOFF.md on the staging branch and take up item 6 under What comes next.
 ```
 
 ## What the pieces of 12 November cost
@@ -142,6 +147,11 @@ Each ran on the cheapest tier the worker and checker roles name, sent by the hub
 - The edges measurement and the facts check at the head of the instruction file, in two commits: twelve steps, of which the facts check and the head took steps 11 to 14 (the first send of step 12 was refused by a commit check whose name was not read from truncated output, and a later send made the commit) and the edges measurement steps 15 to 22, with two checkers (steps 13 and 21) and the landing sends. Wall times are not recorded in the reports. The seconds the reports give: the direct-link fetch of nine files 1 to 2 seconds each; G a frame 8.0 to 12.0 seconds; F48 and F16 together a frame 14.7 to 26.0 seconds, NIR_3742 the longest.
 - One red check in a worker's own script (a plant list of the shares script held two bytes at 128 or more and not three), repaired once by correcting the plant list, with no assertion loosened.
 
+## What the piece of 14 December cost
+
+Each ran on the cheapest tier the worker and checker roles name, sent by the hub's run script with the top tier sending no step.
+- The carrying measurement: eight sends, seven workers and one checker, with the landing among them. No ground was made again: the runtime, the model files, the decode pictures and the masks of 30 November stood in the session's scratch folder. Wall times are not recorded in the reports.
+
 ## What is not in this folder, and how to get it again
 - The models. SlimSAM's ONNX files from Xenova/slimsam-77-uniform on Hugging Face, in its folder named onnx. MobileSAM's ONNX encoder and single-mask decoder from the copy kept by Acly. DINOv2 small from Xenova/dinov2-small, the file onnx/model_q4f16.onnx, 12,917,198 bytes, which runs at 224 by 224 only. They ran in node through onnxruntime-node 1.31.1, installed with no install script. The model files come from the host us.aws.cdn.hf.co, which the session's network must allow. reports/ holds the addresses and the handling.
 - The eight photographs: NIR_3461, NIR_3466, NIR_1827, NIR_1651, NIR_3742, NIR_3705, NIR_3710 and NIR_1873, reached only through `tools/owner-images.mjs`. notes/inputs.md says how each frame was made and notes/samples.json holds the samples.
@@ -154,6 +164,9 @@ HANDOFF.md is this page.
 ### notes/
 - `notes/build-brief.md`: The build brief for a learned selection on the test page (step 444); it chooses no method.
 - `notes/build-ground.md`: What putting a model on the test page meets in the app: the build, the service worker, the host limits, the layout.
+- `notes/carry-how-to-run.md`: How to run the carrying measurement again: the ground that must stand, the settings, the eight pairs, the order and what none of it shows.
+- `notes/carry-judgement-one.md`: Judgement of the 22 pair-subjects' three masks (T, P, M) on the region clause, with a word for P and for M against T, by a judge that built none of it.
+- `notes/carry-judgement-two.md`: Judgement of the 22 pair-subjects' three masks (T, P, M) on the region clause, with a word for P and for M against T, by a second judge in the same way.
 - `notes/compare-entries.md`: The entries of the side-by-side comparison, fixed by figures.
 - `notes/compare-how-to-run.md`: How to run the comparison scripts again.
 - `notes/compare-planted-scores.md`: Scores of planted masks, which show the scorer reads known faults.
@@ -205,6 +218,11 @@ HANDOFF.md is this page.
 - `notes/samples.json`: The samples placed on the eight frames, by name, place and size.
 
 ### reports/
+- `reports/carry-step-51-report.txt`: Report of step 51 of the carrying measurement: the ground standing and the P and M masks of the 22 pair-subjects.
+- `reports/carry-step-52-report.txt`: Report of step 52 of the carrying measurement: the 22 pictures and the index.
+- `reports/carry-step-53-report.txt`: Report of step 53 of the carrying measurement: the first judge, with its counts.
+- `reports/carry-step-54-report.txt`: Report of step 54 of the carrying measurement: the second judge, with its counts.
+- `reports/carry-step-55-report.txt`: Report of step 55 of the carrying measurement: the count of the two judgement files, the planted lines and the how-to-run note.
 - `reports/correction-step-1-report.txt`: Report of step 1 of the correction route: the nine samples, the masks made again and the pictures.
 - `reports/correction-step-2-one-report.txt`: Report of the first judge of step 2 of the correction route.
 - `reports/correction-step-2-two-report.txt`: Report of the second judge of step 2 of the correction route.
@@ -268,6 +286,10 @@ HANDOFF.md is this page.
 - `reports/step-457-report.txt`: Report of step 457.
 
 ### scripts/
+- `scripts/carry-compose.mjs`: Picture of one pair's subjects, the second photograph with T, P and M drawn for each.
+- `scripts/carry-count.mjs`: Counts the two judgement files' MARK and WORD lines, the judges' agreement and the pair-subjects where P or M is marked met where T is not.
+- `scripts/carry-index.mjs`: Merges the per-pair index parts of the carrying pictures and counts the pair-subjects.
+- `scripts/carry-models.mjs`: Runs MobileSAM on each photograph once and makes P and M for each pair-subject, with its plant lines.
 - `scripts/compare-classes.mjs`: Draws the scene-class masks from the kept class maps.
 - `scripts/compare-compose-comparison.mjs`: Comparison picture of one frame and one subject.
 - `scripts/compare-compose-crops.mjs`: Crops picture of one frame and one subject.

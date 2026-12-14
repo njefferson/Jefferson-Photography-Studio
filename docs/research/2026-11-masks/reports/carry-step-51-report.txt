@@ -1,0 +1,18 @@
+DONE
+Step 51 serves the plan: the ground stood, all 22 pair-subjects have a P and an M made, and nothing the step saw moved the goal or the asks.
+Run label cm1, one run, no repair. Full child output: S/progress/step-452-cm1-carry.txt (S = the session scratchpad). Script: S/scratch/carry-models.mjs. Masks and 8 index files: S/carry/masks.
+Ground: all files stood; encoder 28,157,093 bytes, one-mask decoder 16,501,323 bytes.
+Embedding dimensions: 1, 256, 64, 64 (fixed shape). Grid 64 by 64, 2,752 cells in each 1,024 by 682 picture.
+Plants: prompt 4 points labels 1 0 0 -1 (broken variant fails); forward match 2 (broken, 3, fails); row inside 1, outside 2 (broken 1 and 1, fails); plant self: 12 of 12. All read as known.
+22 pair-subjects confirmed. Shares at a half, percent, T / P / M; kept and dropped samples by name:
+3705>3710 Sky 47.52 / 47.68 / 47.42; Foliage 27.61 / 29.04 / 39.44; Built things 3.33 / 0.93 / 3.34. kept Sky 3, Foliage 5, Built 4; dropped 0 0 0
+3461>3466 Sky 58.60 / 59.21 / 58.89; Foliage 17.36 / 17.51 / 17.61; Built things 9.21 / 5.64 / 8.52. kept Sky 5, Foliage 4, Built 2; dropped 0 0 1
+3742>1873 Water 14.16 / 14.46 / 13.27; Foliage 46.08 / 7.03 / 12.74. kept Sky 0, Water 5, Built 5, Foliage 8; dropped Sky 4, others 0
+3710>3705 Sky 48.88 / 49.02 / 48.77; Foliage 38.22 / 39.36 / 35.92; Built things 7.78 / 3.02 / 6.89. kept Sky 5, Foliage 5, Built 4; dropped 0 0 0
+3466>3461 Sky 57.53 / 58.41 / 57.31; Built things 13.57 / 8.78 / 10.03; Foliage 22.32 / 22.60 / 23.01. kept Sky 5, Built 4, Foliage 4; dropped 0
+1827>1651 Sky 49.91 / 30.82 / 30.24; Foliage 46.62 / 46.56 / 0.49. kept Sky 5, Foliage 1; dropped Sky 0, Foliage 4
+3742>3461 Sky 57.53 / 58.53 / 55.85; Built things 13.57 / 0.10 / 0.42; Foliage 22.32 / 58.07 / 26.77. kept Sky 4, Water 5, Built 1, Foliage 6; dropped Built 4, Foliage 2
+3461>3742 Sky 10.64 / 10.93 / 12.00; Foliage 39.90 / 26.14 / 26.51; Built things 7.55 / 2.00 / 8.46. kept Sky 3, Foliage 4, Built 3; dropped Sky 2
+No P or M was left unmade (no under-3-cells, no no-point-kept). No target cell was taken by two names. Script run time 25.9 s.
+Found: step 51's own text says "NIR_3742 to NIR_1873 (Foliage, Water)"; the script lists subjects in the source's sample order (Water, Foliage); the same is true of the NIR_3466 and NIR_3742 pairs; the names and the count of 22 are as the page gives them.
+Found: a kept-sample count is made after the two-name conflict rule; no conflict arose, so the rule was not exercised on these photographs.

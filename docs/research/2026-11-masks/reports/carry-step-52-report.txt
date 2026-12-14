@@ -1,0 +1,14 @@
+DONE
+Step 52 serves the plan: 22 pictures and an index stand with no file missing, and nothing the step saw moved the goal or the asks.
+Labels: cc1 (NIR_3705 to NIR_3710, NIR_3461 to NIR_3466, NIR_3742 to NIR_1873), cc2 (NIR_3710 to NIR_3705, NIR_3466 to NIR_3461, NIR_1827 to NIR_1651), cc3 (NIR_3742 to NIR_3461, NIR_3461 to NIR_3742), ci1 (index). No repair, no red check. Child outputs: S/progress/step-452-<label>-*.txt (S = the session scratchpad).
+Scripts: S/scratch/carry-compose.mjs, S/scratch/carry-index.mjs. Pictures: S/carry/pictures (22 files of 1,566 by 1,130), index S/carry/pictures/index.txt and index.json.
+Plant lines, every compose child: layout two columns 1566 by 1130, broken three columns 2344 by 1130 (fails the bound); square side 63, area 0.0101, 228.5 on 2800 by 1864; outline pixels 0, 0, 20. Index: 5 pair-subjects in the planted parts, 1 missing. All read as known.
+Index counting line: pair-subjects 22; P made 22; M made 22; files named that do not stand: 0.
+Shares drawn for T, P and M match step 51's report for every pair checked.
+Pictures opened:
+1. NIR_3705-to-NIR_3710-sky.png: four titles (SOURCE NIR_3705 own mask of SKY; TARGET NIR_3710 T; P carried one point in and one out; M carried samples matched both ways). Sky tinted across the top on the source and all three target panels. P shows one I square in the sky and one O square on a dark tree. M shows three I squares in the sky and nine O squares on trees and foliage. White square at the bottom right of each panel.
+2. NIR_1827-to-NIR_1651-foliage.png: source panel tints the tree line at the bottom (17.16 percent). T and P tint the large tree on the target (46.62 and 46.56). M panel shows 0.49 percent, one I square at the bottom left edge on a small tinted patch and four O squares in the cloud at the right.
+3. NIR_3742-to-NIR_3461-built-things.png: source tints a boat dock (7.55), T tints the pylons (13.57), P shows 0.10 percent with one I square on the ground at the right and one O square in the sky, M shows 0.42 percent with two I squares and many O squares, a small tint near one I and a small patch by a distant pylon.
+No picture has an entry not made (all 22 P and 22 M were made), so no NOT MADE panel was opened; its code path ran in no picture.
+Found: the two header lines at the top of each picture are cut at the right edge by the 120-character limit that regions-compose.mjs also has (the words "IT" for "ITS EDGE AT A HALF" and "THE T" for "THE TARGET FOR P OR M" are clipped); the panel titles and marks are whole, and the legend for the squares (I, O) and the hundredth square is on the part that shows.
+Found: the NOT MADE panel of carry-compose.mjs was never drawn, since no P or M was left unmade, so that code is untried.

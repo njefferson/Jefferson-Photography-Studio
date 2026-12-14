@@ -1,0 +1,6 @@
+DONE
+The step still serves goal 1 and the owner's asks as the plan states them, and nothing seen moved either answer.
+File stands: 66 MARK lines, 44 WORD lines.
+Marks: T met 20, not met 1, Uncertain 1. P met 11, not met 10, Uncertain 1. M met 11, not met 10, Uncertain 1.
+Words: P same 12, worse 6, broken 4. M same 12, worse 6, broken 4.
+Found: NIR_3705 to NIR_3710 Foliage bottom band read either way; NIR_3742 to NIR_1873 Foliage T marked not met on foreground pine branches.
